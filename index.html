@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Proyección de ingresos DXN</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="brand-mark">
+          <img id="brandLogo" src="" alt="DXN" />
+        </div>
+        <div>
+          <p class="eyebrow">Red de consumo</p>
+          <h1>Proyección de ingresos DXN</h1>
+        </div>
+      </header>
+
+      <section class="hero-panel">
+        <div>
+          <span class="section-kicker" id="ambassadorLabel">Embajador</span>
+          <h2 id="distributorGreeting">Rango y porcentaje actual</h2>
+        </div>
+        <label class="distributor-name">
+          <span>Nombre</span>
+          <input id="distributorName" type="text" placeholder="Tu nombre" autocomplete="name" />
+        </label>
+        <label class="rank-picker">
+          <span>Rango</span>
+          <select id="rankSelect"></select>
+        </label>
+        <div class="rank-track" id="rankTrack"></div>
+      </section>
+
+      <section class="summary-grid" aria-label="Resumen de ganancias">
+        <article class="metric-card primary">
+          <span>Ganancia estimada</span>
+          <strong id="totalProfit">$0</strong>
+          <small id="profitCaption">Calculada según el rango seleccionado</small>
+        </article>
+        <article class="metric-card">
+          <span>PV total</span>
+          <strong id="totalPv">0 PV</strong>
+        </article>
+        <article class="metric-card">
+          <span>SV total</span>
+          <strong id="totalSv">$0</strong>
+        </article>
+        <article class="metric-card">
+          <span>Consumidores</span>
+          <strong id="consumerCount">0</strong>
+        </article>
+      </section>
+
+      <section class="personal-panel" id="consumoPersonal">
+        <div class="panel-heading">
+          <div>
+            <span class="section-kicker">Consumo personal</span>
+            <h2>Pedido mensual del distribuidor</h2>
+          </div>
+        </div>
+
+        <div class="personal-summary-grid">
+          <article class="builder-summary-card">
+            <span>PPV personal</span>
+            <strong id="personalPv">0 PV</strong>
+          </article>
+          <article class="builder-summary-card">
+            <span>PSV personal</span>
+            <strong id="personalSv">$0</strong>
+          </article>
+          <article class="builder-summary-card">
+            <span>Bono grupal</span>
+            <strong id="personalStatus">Sin bono grupal</strong>
+          </article>
+          <article class="builder-summary-card">
+            <span>Calificacion</span>
+            <strong id="personalQualification">Necesita 30 PV</strong>
+          </article>
+        </div>
+
+        <div class="personal-layout">
+          <div class="personal-order">
+            <h3>Tu consumo</h3>
+            <div class="order-lines" id="personalItems"></div>
+          </div>
+
+          <details class="personal-catalog" open>
+            <summary>Catalogo para consumo personal</summary>
+            <div class="search-row">
+              <label class="search-box">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.3-4.3M10.8 18a7.2 7.2 0 1 1 0-14.4 7.2 7.2 0 0 1 0 14.4Z"/></svg>
+                <input id="personalSearch" type="search" placeholder="Buscar producto" autocomplete="off" />
+              </label>
+              <div class="filter-tabs" id="personalCategoryTabs" aria-label="Categorias de consumo personal"></div>
+            </div>
+            <div class="personal-product-grid" id="personalProductGrid"></div>
+          </details>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <aside class="consumer-panel">
+          <div class="panel-heading">
+            <div>
+              <span class="section-kicker">Red</span>
+              <h2>Consumidores</h2>
+            </div>
+            <button class="icon-button add-consumer-button" id="addConsumerBtn" type="button" title="Agregar consumidor" aria-label="Agregar consumidor">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              <span>Nuevo consumidor</span>
+            </button>
+          </div>
+          <div class="consumer-list" id="consumerList"></div>
+          <button class="icon-button add-consumer-button bottom-consumer-button" type="button" data-action="add-consumer-bottom" title="Agregar consumidor" aria-label="Agregar consumidor">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Nuevo consumidor</span>
+          </button>
+        </aside>
+
+        <section class="catalog-panel">
+          <div class="panel-heading sticky-catalog">
+            <div>
+              <span class="section-kicker">Pedido</span>
+              <h2>Agregar productos</h2>
+            </div>
+            <label class="consumer-picker">
+              <span>Para</span>
+              <select id="activeConsumerSelect"></select>
+            </label>
+          </div>
+
+          <div class="search-row">
+            <label class="search-box">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.3-4.3M10.8 18a7.2 7.2 0 1 1 0-14.4 7.2 7.2 0 0 1 0 14.4Z"/></svg>
+              <input id="productSearch" type="search" placeholder="Buscar producto" autocomplete="off" />
+            </label>
+            <div class="filter-tabs" id="categoryTabs" aria-label="Categorías"></div>
+          </div>
+
+          <div class="product-grid" id="productGrid"></div>
+        </section>
+      </section>
+
+      <section class="builders-panel" id="constructores">
+        <div class="panel-heading">
+          <div>
+            <span class="section-kicker">Constructores</span>
+            <h2>Plan de marketing DXN</h2>
+          </div>
+          <button class="icon-button add-builder-button" id="addBuilderBtn" type="button" title="Agregar constructor" aria-label="Agregar constructor">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Nuevo constructor</span>
+          </button>
+        </div>
+
+        <div class="builder-tools">
+          <label class="builder-ppv">
+            <span>PPV personal</span>
+            <strong id="builderPersonalPpv">0 PPV</strong>
+          </label>
+          <button class="quick-builder" type="button" data-builder-action="quick-qsa">+ Agente Estrella calificado</button>
+          <button class="quick-builder" type="button" data-builder-action="quick-sr">+ Estrella Rubi</button>
+          <button class="quick-builder" type="button" data-builder-action="quick-sd">+ Estrella Diamante</button>
+        </div>
+
+        <div class="builder-summary-grid">
+          <article class="builder-summary-card">
+            <span>Estatus sugerido</span>
+            <strong id="builderStatus">Distribuidor</strong>
+          </article>
+          <article class="builder-summary-card">
+            <span>Bono estimado</span>
+            <strong id="builderBonus">0%</strong>
+          </article>
+          <article class="builder-summary-card">
+            <span>Lineas directas</span>
+            <strong id="builderQsaCount">0 QSA / 0 SD</strong>
+          </article>
+          <article class="builder-summary-card">
+            <span>Seguimiento</span>
+            <strong id="builderIncentives">Completa 100 PPV</strong>
+          </article>
+        </div>
+
+        <ul class="bonus-access-list" id="builderBonusAccess"></ul>
+
+        <div class="builder-list" id="builderList"></div>
+      </section>
+
+      <section class="insights-panel">
+        <div class="panel-heading">
+          <div>
+            <span class="section-kicker">Lectura rápida</span>
+            <h2>Ganancia por consumidor</h2>
+          </div>
+          <strong id="bestConsumer">Sin pedidos</strong>
+        </div>
+        <div class="chart-list" id="consumerChart"></div>
+      </section>
+
+      <section class="bonus-panel" id="bonosGenerados">
+        <div class="panel-heading">
+          <div>
+            <span class="section-kicker">Bonos generados</span>
+            <h2>Desglose de ingresos del plan</h2>
+          </div>
+          <strong id="bonusCashTotal">$0</strong>
+        </div>
+        <div class="bonus-grid" id="bonusGrid"></div>
+        <div class="points-grid">
+          <article>
+            <span>Puntos IPS</span>
+            <strong id="ipsPoints">0</strong>
+          </article>
+          <article>
+            <span>Puntos TSI</span>
+            <strong id="tsiPoints">0</strong>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <nav class="mobile-nav" aria-label="Accesos rápidos">
+      <a href="#consumoPersonal" aria-label="Consumo personal">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 8-9-5-9 5 9 5 9-5ZM3 8v8l9 5 9-5V8M12 13v8"/></svg>
+        <span>Consumo personal</span>
+      </a>
+      <a href="#consumerList" aria-label="Consumidores">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>
+        <span>Consumidores</span>
+      </a>
+      <a href="#constructores" aria-label="Constructores">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4 8h16M6 16h12M7 8l-3 8M17 8l3 8"/></svg>
+        <span>Constructores</span>
+      </a>
+      <a href="#bonosGenerados" aria-label="Desglose de ganancias">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M8 17V9M13 17V5M18 17v-6"/></svg>
+        <span>Desglose</span>
+      </a>
+    </nav>
+
+    <script src="app.js"></script>
+  </body>
+</html>
